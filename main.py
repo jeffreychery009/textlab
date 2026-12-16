@@ -1,6 +1,9 @@
+import string
 ## Displaying Welcome Message for user
 APP_NAME = "TEXTLAB v.01"
 BANNER_WIDTH = 30
+
+PUNC_TABLE = str.maketrans("", "", string.punctuation)
 
 def print_banner(title: str, width: int = BANNER_WIDTH) -> None:
     """Print the app title centered between two lines of '='. """
@@ -11,6 +14,10 @@ def print_banner(title: str, width: int = BANNER_WIDTH) -> None:
 def normalize(text: str) -> str:
     """Return text with surrounding whitespace removed, and lowered."""
     return text.strip().lower()
+
+def remove_punctuation(text: str) -> str:
+    """Return text without punctuations."""
+    return text.translate(PUNC_TABLE)
 
 
 def main():
@@ -23,8 +30,11 @@ def main():
         print("Sorry. We cannot process empty sentences.")
         return
 
+    cleaned_text = remove_punctuation(normalized_text)
+    
     print(f"\nOriginal text: {user_text}")
     print(f"Normalized text: {normalized_text}")
+    print(f"Cleaned text: {cleaned_text}")
 
 
 if __name__ == "__main__":
