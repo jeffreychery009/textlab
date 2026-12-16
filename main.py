@@ -1,4 +1,5 @@
 import string
+
 ## Displaying Welcome Message for user
 APP_NAME = "TEXTLAB v.01"
 BANNER_WIDTH = 30
@@ -19,6 +20,13 @@ def remove_punctuation(text: str) -> str:
     """Return text without punctuations."""
     return text.translate(PUNC_TABLE)
 
+def tokenize(text: str) -> list[str]:
+    if not text.strip():
+        return []
+    
+    tokens = text.split()
+    return tokens
+
 
 def main():
     print_banner(APP_NAME)
@@ -28,13 +36,16 @@ def main():
 
     if not normalized_text:
         print("Sorry. We cannot process empty sentences.")
+        print(tokenize(normalized_text))
         return
 
     cleaned_text = remove_punctuation(normalized_text)
+    tokens = tokenize(cleaned_text)
     
     print(f"\nOriginal text: {user_text}")
     print(f"Normalized text: {normalized_text}")
     print(f"Cleaned text: {cleaned_text}")
+    print(f"Tokens: {tokens}")
 
 
 if __name__ == "__main__":
