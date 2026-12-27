@@ -38,6 +38,14 @@ def unique_words(tokens: list[str]) -> set[str]:
         unique.add(token)
     return unique
 
+def build_vocabulary(tokens: list[str]) -> dict[str, int]:
+    seen = {}
+
+    for token in tokens:
+        if token not in seen:
+            seen[token] = len(seen)
+    return seen
+
     
 def main() -> None:
     print_banner(APP_NAME)
@@ -47,7 +55,6 @@ def main() -> None:
 
     if not normalized_text:
         print("Sorry. We cannot process empty sentences.")
-        print(tokenize(normalized_text))
         return
 
     cleaned_text = remove_punctuation(normalized_text)
@@ -55,6 +62,7 @@ def main() -> None:
 
     unique_tokens = unique_words(tokens)
     word_frequencies = word_frequency(tokens)
+    word_vocabulary = build_vocabulary(tokens)
     
     print(f"\nOriginal text: {user_text}")
     print(f"Normalized text: {normalized_text}")
@@ -64,6 +72,10 @@ def main() -> None:
 
     print(f"\nTotal words: {len(tokens)}")
     print(f"Unique word count: {len(unique_tokens)}")
+
+    print(f"\nWord Vocabulary: ")
+    for word, index in word_vocabulary.items():
+        print(f"{word}: {index}")
 
     # Format the keys and values of the word_frequencies dict
     print(f"\nWord frequencies: ")
